@@ -77,6 +77,7 @@ module Text.Pandoc.Writers
     , writeTexinfo
     , writeTextile
     , writeTxt2Tags
+    , writeTWiki
     , writeTypst
     , writeXML
     , writeXWiki
@@ -138,6 +139,7 @@ import Text.Pandoc.Writers.TEI
 import Text.Pandoc.Writers.Texinfo
 import Text.Pandoc.Writers.Textile
 import Text.Pandoc.Writers.Txt2Tags
+import Text.Pandoc.Writers.TWiki
 import Text.Pandoc.Writers.Typst
 import Text.Pandoc.Writers.XML
 import Text.Pandoc.Writers.XWiki
@@ -203,6 +205,7 @@ writers = [
   ,("rst"          , TextWriter writeRST)
   ,("mediawiki"    , TextWriter writeMediaWiki)
   ,("dokuwiki"     , TextWriter writeDokuWiki)
+  ,("twiki"        , TextWriter writeTWiki)
   ,("xwiki"        , TextWriter writeXWiki)
   ,("zimwiki"      , TextWriter writeZimWiki)
   ,("textile"      , TextWriter writeTextile)

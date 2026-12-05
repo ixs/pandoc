@@ -84,6 +84,7 @@ data-files:
                  data/templates/default.plain
                  data/templates/default.mediawiki
                  data/templates/default.dokuwiki
+                 data/templates/default.twiki
                  data/templates/default.xwiki
                  data/templates/default.zimwiki
                  data/templates/default.rtf
@@ -712,6 +713,7 @@ library
                    Text.Pandoc.Writers.Txt2Tags,
                    Text.Pandoc.Writers.MediaWiki,
                    Text.Pandoc.Writers.DokuWiki,
+                   Text.Pandoc.Writers.TWiki,
                    Text.Pandoc.Writers.XWiki,
                    Text.Pandoc.Writers.ZimWiki,
                    Text.Pandoc.Writers.RTF,
@@ -962,6 +964,7 @@ test-suite test-pandoc
                   Tests.Writers.AnnotatedTable
                   Tests.Writers.BBCode
                   Tests.Writers.Txt2Tags
+                  Tests.Writers.TWiki
 
 benchmark benchmark-pandoc
   import:          common-executable

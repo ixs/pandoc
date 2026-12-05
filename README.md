@@ -237,6 +237,8 @@ It can convert *to*
 - `s5` ([S5](https://meyerweb.com/eric/tools/s5/) HTML and JavaScript
   slide show)
 - `tei` ([TEI Simple](https://github.com/TEIC/TEI-Simple))
+- `twiki` ([TWiki
+  markup](https://twiki.org/cgi-bin/view/TWiki/TextFormattingRules))
 - `typst` ([typst](https://typst.app))
 - `vimdoc`
   ([Vimdoc](https://vimhelp.org/helphelp.txt.html#help-writing))

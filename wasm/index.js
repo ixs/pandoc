@@ -282,6 +282,7 @@ window.pandocApp = function() {
       'epub': 'epub', 'txt': 'markdown', 'json': 'json', 'ipynb': 'ipynb',
       'xml': 'docbook', 'wiki': 'mediawiki', 'textile': 'textile',
       'rtf': 'rtf', 'bib': 'bibtex', 'csv': 'csv', 'tsv': 'tsv',
+      'tml': 'twiki', 'twiki': 'twiki',
       'typ': 'typst', 'typst': 'typst', 'pptx': 'pptx'
     },
 
@@ -296,7 +297,7 @@ window.pandocApp = function() {
       'json': 'json', 'native': 'native',
       'docbook': 'xml', 'docbook4': 'xml', 'docbook5': 'xml',
       'jats': 'xml', 'tei': 'xml', 'man': '1', 'rtf': 'rtf',
-      'textile': 'textile', 'mediawiki': 'wiki',
+      'textile': 'textile', 'mediawiki': 'wiki', 'twiki': 'twiki',
       'asciidoc': 'adoc', 'asciidoctor': 'adoc', 'asciidoc_legacy': 'adoc',
       'revealjs': 'html', 'slidy': 'html', 'slideous': 'html', 'dzslides': 'html', 's5': 'html',
       'ipynb': 'ipynb', 'typst': 'typ', 'texinfo': 'texi', 'ms': 'ms', 'icml': 'icml',

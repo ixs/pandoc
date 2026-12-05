@@ -231,6 +231,8 @@ formatFromFilePath x =
     ".textile"  -> defFlavor "textile"
     ".tsv"      -> defFlavor "tsv"
     ".txt"      -> defFlavor "markdown"
+    ".tml"      -> defFlavor "twiki"
+    ".twiki"    -> defFlavor "twiki"
     ".typ"      -> defFlavor "typst"
     ".wiki"     -> defFlavor "mediawiki"
     ".xhtml"    -> defFlavor "html"

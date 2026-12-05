@@ -373,6 +373,7 @@ header when requesting a document from a URL:
     - `revealjs` ([reveal.js] HTML5 + JavaScript slide show)
     - `s5` ([S5] HTML and JavaScript slide show)
     - `tei` ([TEI Simple])
+    - `twiki` ([TWiki markup])
     - `typst` ([typst])
     - `vimdoc` ([Vimdoc])
     - `xml` (XML version of native AST)
@@ -380,6 +381,12 @@ header when requesting a document from a URL:
     - `zimwiki` ([ZimWiki markup])
     - the path of a custom Lua writer, see [Custom readers and writers] below
     :::
+
+    The TWiki writer uses native markup for simple content and HTML for
+    constructs such as complex lists and tables. Footnotes are rendered
+    as HTML notes; with `--standalone`, `--toc` inserts a TWiki `TOC`
+    macro respecting `--toc-depth`. The `.twiki` and `.tml` filename
+    extensions select the TWiki format.
 
     Note that `odt`, `docx`, `epub`, and `pdf` output will not be directed
     to *stdout* unless forced with `-o -`.

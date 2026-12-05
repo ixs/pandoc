@@ -131,12 +131,20 @@ header = tryMsg "header" $ do
   guard $ level <= 6
   classes <- option [] $ string "!!" >> return ["unnumbered"]
   skipSpaces
+  ident <- option "" $ try $ do
+    (TagOpen _ attrs, _) <- htmlTag (~== TagOpen ("a" :: Text) [])
+    name <- maybe mzero return $ lookup "id" attrs
+    void $ htmlTag (~== TagClose ("a" :: Text))
+    return name
   content <- B.trimInlines . mconcat <$> manyTill inline newline
-  attr <- registerHeader ("", classes, []) content
+  attr <- registerHeader (ident, classes, []) content
   return $ B.headerWith attr level content
 
 verbatim :: PandocMonad m => TWParser m B.Blocks
-verbatim = uncurry B.codeBlockWith <$> (htmlElement "verbatim" <|> htmlElement "pre")
+verbatim = uncurry B.codeBlockWith <$>
+  (htmlElement "verbatim" <|> decodePre <$> htmlElement "pre")
+  where
+    decodePre (attrs, content) = (attrs, fromEntities content)
 
 literal :: PandocMonad m => TWParser m B.Blocks
 literal = rawBlock <$> htmlElement "literal"
@@ -213,7 +221,9 @@ listItemLine prefix marker = mconcat <$> (lineContent >>= parseContent)
 table :: PandocMonad m => TWParser m B.Blocks
 table = try $ do
   thead <- optionMaybe (unzip <$> many1Till tableParseHeader newline)
-  rows <- many1 tableParseRow
+  rows <- case thead of
+    Nothing -> many1 tableParseRow
+    Just _  -> many tableParseRow
   return $ buildTable mempty rows $ fromMaybe (align rows, columns rows) thead
   where
     buildTable caption rows (aligns, heads)
@@ -344,7 +354,7 @@ enclosed sep p = between sep (try $ sep <* endMarker) p
 macro :: PandocMonad m => TWParser m B.Inlines
 macro = macroWithParameters <|> withoutParameters
   where
-    withoutParameters = emptySpan <$> enclosed (char '%') (const macroName)
+    withoutParameters = try $ emptySpan <$> (char '%' *> macroName <* char '%')
     emptySpan name = buildSpan name [] mempty
 
 macroWithParameters :: PandocMonad m => TWParser m B.Inlines
@@ -386,7 +396,7 @@ attribute = withKey <|> withoutKey
       curry Right key <$> parseValue False
     withoutKey = try $ Left <$> parseValue True
     parseValue allowSpaces = fromEntities <$> (withQuotes <|> withoutQuotes allowSpaces)
-    withQuotes             = between (char '"') (char '"') (\_ -> countChar 1 $ noneOf ['"'])
+    withQuotes             = char '"' *> (T.pack <$> many (noneOf ['"'])) <* char '"'
     withoutQuotes allowSpaces
       | allowSpaces = many1Char $ noneOf "}"
       | otherwise   = many1Char $ noneOf " }"
@@ -479,13 +489,26 @@ link = try $ do
 linkText :: PandocMonad m => TWParser m (Text, Text, [Text], B.Inlines)
 linkText = do
   string "[["
-  url <- T.pack <$> many1Till anyChar (char ']')
+  url <- decodeLinkEntities . T.pack <$> many1Till anyChar (char ']')
   content <- option (B.str url) (mconcat <$> linkContent)
   char ']'
   return (url, "", [], content)
   where
     linkContent      = char '[' >> many1Till anyChar (char ']') >>= parseLinkContent . T.pack
     parseLinkContent = parseFromString' $ many1 inline
+
+decodeLinkEntities :: Text -> Text
+decodeLinkEntities input =
+  case T.breakOn "&" input of
+    (before, rest)
+      | T.null rest -> before
+      | otherwise ->
+          let afterAmp = T.drop 1 rest
+              (name, suffix) = T.span (\c -> isAlphaNum c || c == '#') afterAmp
+          in if not (T.null name) && ";" `T.isPrefixOf` suffix
+                then before <> fromEntities ("&" <> name <> ";") <>
+                     decodeLinkEntities (T.drop 1 suffix)
+                else before <> "&" <> decodeLinkEntities afterAmp
 
 simpleWikiLink :: PandocMonad m => TWParser m (Text, Text, [Text], B.Inlines)
 simpleWikiLink = do

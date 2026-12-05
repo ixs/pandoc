@@ -56,6 +56,7 @@ import qualified Tests.Writers.TEI
 import qualified Tests.Writers.Markua
 import qualified Tests.Writers.BBCode
 import qualified Tests.Writers.Txt2Tags
+import qualified Tests.Writers.TWiki
 import qualified Tests.XML
 import qualified Tests.MediaBag
 import qualified Tests.Data
@@ -96,6 +97,7 @@ tests pandocPath = testGroup "pandoc tests"
           , testGroup "AnnotatedTable" Tests.Writers.AnnotatedTable.tests
           , testGroup "BBCode" Tests.Writers.BBCode.tests
           , testGroup "Txt2Tags" Tests.Writers.Txt2Tags.tests
+          , testGroup "TWiki" Tests.Writers.TWiki.tests
           ]
         , testGroup "Readers"
           [ testGroup "LaTeX" Tests.Readers.LaTeX.tests

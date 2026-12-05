@@ -465,6 +465,8 @@ markup)
 .IP \(bu 2
 \f[CR]tei\f[R] (TEI Simple)
 .IP \(bu 2
+\f[CR]twiki\f[R] (TWiki markup)
+.IP \(bu 2
 \f[CR]typst\f[R] (typst)
 .IP \(bu 2
 \f[CR]vimdoc\f[R] (Vimdoc)
@@ -476,6 +478,14 @@ markup)
 \f[CR]zimwiki\f[R] (ZimWiki markup)
 .IP \(bu 2
 the path of a custom Lua writer, see Custom readers and writers below
+.PP
+The TWiki writer uses native markup for simple content and HTML for
+constructs such as complex lists and tables.
+Footnotes are rendered as HTML notes; with \f[CR]\-\-standalone\f[R],
+\f[CR]\-\-toc\f[R] inserts a TWiki \f[CR]TOC\f[R] macro respecting
+\f[CR]\-\-toc\-depth\f[R].
+The \f[CR].twiki\f[R] and \f[CR].tml\f[R] filename extensions select the
+TWiki format.
 .PP
 Note that \f[CR]odt\f[R], \f[CR]docx\f[R], \f[CR]epub\f[R], and
 \f[CR]pdf\f[R] output will not be directed to \f[I]stdout\f[R] unless
